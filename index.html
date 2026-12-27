@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turna NeuroMiner</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0e13;--panel:#131922;--line:#25313e;--text:#eef3f8;--muted:#9baab8;--lime:#b6ee58;--purple:#aa91fa}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#1b2432 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.5 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:28px 20px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px}.brand{display:flex;gap:12px;align-items:center}.mark{width:44px;height:44px;border:1px solid #6f9351;border-radius:12px;display:grid;place-items:center;color:var(--lime);font-weight:900;letter-spacing:-2px;font-size:23px;background:#1f2c23}.brand small{color:var(--muted);letter-spacing:.13em;font-size:10px;font-weight:700}.brand h1{font-size:23px;line-height:1.2;margin:2px 0}.version{color:var(--muted);font:12px ui-monospace,monospace}.notice{border-left:3px solid var(--purple);padding:10px 14px;background:#1a2030;color:#c5cfdb;border-radius:0 8px 8px 0;margin-bottom:20px;font-size:13px}.layout{display:grid;grid-template-columns:1.65fr 1fr;gap:16px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}.panel h2{font-size:15px;margin:0 0 12px;color:#d9e3ed}canvas{width:100%;display:block;background:#0d121a;border:1px solid #273340;border-radius:10px}.network{height:300px}.chart{height:130px}.legend{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:12px;padding-top:10px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--lime);margin-right:6px}.live{color:var(--lime)}.controls{display:grid;gap:13px}label{display:grid;gap:6px;color:#b9c5d2;font-size:12px;font-weight:650}select,button{font:inherit;border:1px solid #374556;border-radius:8px;padding:10px 12px;min-width:0}select{color:var(--text);background:#101720;width:100%}button{cursor:pointer;background:var(--lime);color:#15210b;font-weight:750;border-color:transparent}button.secondary{color:var(--text);background:#202a38;border-color:#374556}button:disabled,select:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,select:focus-visible{outline:2px solid var(--purple);outline-offset:3px}.buttons{display:grid;grid-template-columns:1fr 1fr;gap:9px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:13px;min-width:0}.stat span{color:var(--muted);font-size:12px;display:block}.stat strong{font:700 clamp(17px,2.4vw,27px)/1.6 ui-monospace,monospace;overflow-wrap:anywhere;letter-spacing:-.05em}.stat:first-child strong{color:var(--lime)}.hash{font:12px/1.65 ui-monospace,monospace;overflow-wrap:anywhere;color:#ddcfff;background:#0b1017;border-radius:7px;padding:10px}.meta{font-size:12px;color:var(--muted);margin:10px 0 0}.status{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px;margin-bottom:12px}.status strong{color:var(--lime)}.log{max-height:160px;overflow:auto;list-style:none;padding:0;margin:0;font:12px/1.55 ui-monospace,monospace;color:#c3d0db}.log li{padding:7px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.log li:last-child{border-bottom:0}footer{margin-top:20px;color:var(--muted);font-size:12px}a{color:var(--lime)}@media(max-width:720px){main{padding:18px 12px}.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.network{height:250px}.brand h1{font-size:20px}}
+</style>
+</head>
+<body><main>
+<header><div class="brand"><div class="mark" aria-hidden="true">TN</div><div><small>CT ENGINEERING</small><h1>Turna NeuroMiner</h1></div></div><div class="version">v0.1.0 / LAB</div></header>
+<div class="notice">Offline proof-of-work experiment. The 64-neuron network is synthetic and only gates hashing; SHA-256d runs on your CPU. No wallet, pool, real Bitcoin mining, or GPU acceleration.</div>
+<div class="layout">
+<section class="panel"><div class="status"><h2 style="margin:0">Neural activity</h2><strong id="status" role="status">Ready</strong></div><canvas id="network" class="network" aria-label="Synthetic network of 64 neurons"></canvas><div class="legend"><span><span class="dot"></span>Spiking neuron</span><span id="spikeInfo">0 spikes · 64 neurons</span></div></section>
+<section class="panel controls"><h2>Experiment settings</h2>
+<label>Compute mode<select id="mode"><option value="neural">Neural-gated CPU</option><option value="baseline">CPU baseline</option></select></label>
+<label>Difficulty (leading hex zeros)<select id="difficulty"><option value="2">2 · 1 in 256</option><option value="3" selected>3 · 1 in 4,096</option><option value="4">4 · 1 in 65,536</option><option value="5">5 · 1 in 1,048,576</option></select></label>
+<label>Run duration<select id="duration"><option value="10">10 seconds</option><option value="30" selected>30 seconds</option><option value="60">60 seconds</option></select></label>
+<div class="buttons"><button id="start">Start experiment</button><button id="stop" class="secondary" disabled>Stop</button></div>
+<div class="buttons"><button id="export" class="secondary" disabled>Export JSON</button><button id="reset" class="secondary">Reset</button></div>
+<p class="meta">Starts only on demand. Stops automatically on timeout or when you leave this tab. Single worker, no external requests.</p>
+</section>
+</div>
+<div class="stats" aria-live="off"><div class="stat"><span>Average hashrate</span><strong id="rate">0 H/s</strong></div><div class="stat"><span>Total hashes</span><strong id="count">0</strong></div><div class="stat"><span>Demo matches</span><strong id="matches">0</strong></div><div class="stat"><span>Elapsed</span><strong id="elapsed">0.0 s</strong></div></div>
+<div class="layout">
+<section class="panel"><h2>Throughput (sampled H/s)</h2><canvas id="chart" class="chart" aria-label="Measured hash rate history"></canvas><p class="meta">Lowest hash found (Bitcoin-style byte order)</p><div class="hash" id="best">—</div><p class="meta" id="bestNonce">Nonce: —</p></section>
+<section class="panel"><h2>Recent matches</h2><ul class="log" id="log"><li>No matches yet.</li></ul></section>
+</div>
+<footer>Turna NeuroMiner v0.1.0 · Synthetic model, reproducible fixed demo header · No energy-efficiency claim. <a href="https://male-cns.janelia.org/" target="_blank" rel="noopener noreferrer">MaleCNS research</a> (dataset not included).</footer>
+</main>
+<script id="core" type="text/plain">
+function sha256(bytes) {
+  const K = SHA_K, h = new Uint32Array([0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]);
+  const p = new Uint8Array(Math.ceil((bytes.length+9)/64)*64); p.set(bytes); p[bytes.length]=128;
+  const dv = new DataView(p.buffer); dv.setUint32(p.length-8,Math.floor(bytes.length/0x20000000)); dv.setUint32(p.length-4,(bytes.length*8)>>>0);
+  const w=new Uint32Array(64), rr=(x,n)=>(x>>>n)|(x<<(32-n));
+  for(let off=0;off<p.length;off+=64){
+    for(let i=0;i<16;i++)w[i]=dv.getUint32(off+i*4);
+    for(let i=16;i<64;i++){const x=w[i-15],y=w[i-2];w[i]=(w[i-16]+(rr(x,7)^rr(x,18)^(x>>>3))+w[i-7]+(rr(y,17)^rr(y,19)^(y>>>10)))>>>0}
+    let [a,b,c,d,e,f,g,j]=h;
+    for(let i=0;i<64;i++){const t1=(j+(rr(e,6)^rr(e,11)^rr(e,25))+((e&f)^(~e&g))+K[i]+w[i])>>>0,t2=((rr(a,2)^rr(a,13)^rr(a,22))+((a&b)^(a&c)^(b&c)))>>>0;j=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b;b=a;a=(t1+t2)>>>0}
+    h[0]+=a;h[1]+=b;h[2]+=c;h[3]+=d;h[4]+=e;h[5]+=f;h[6]+=g;h[7]+=j;
+  }
+  const out=new Uint8Array(32),v=new DataView(out.buffer);for(let i=0;i<8;i++)v.setUint32(i*4,h[i]);return out;
+}
+const SHA_K=new Uint32Array([0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2]);
+const HEX=Array.from({length:256},(_,i)=>i.toString(16).padStart(2,'0'));
+function hex(bytes){return Array.from(bytes,b=>HEX[b]).join('')}
+function sha256d(bytes){return sha256(sha256(bytes))}
+function displayHash(bytes){return hex(sha256d(bytes).reverse())}
+function makeHeader(){let b=new Uint8Array(80);for(let i=0;i<76;i++)b[i]=(i*73+19)&255;return b}
+function headerWithNonce(n){const b=makeHeader();new DataView(b.buffer).setUint32(76,n,true);return b}
+function isMatch(hash,d){return hash.startsWith('0'.repeat(d))}
+function neuronStep(state,t){
+  const next=new Float32Array(64),spikes=new Uint8Array(64);
+  for(let i=0;i<64;i++){const prev=state.spikes;const drive=i<8?0.33+0.18*Math.sin(t*.21+i):0.10;
+    const v=.88*state.v[i]+drive+.31*prev[(i+63)%64]+.27*prev[(i+53)%64]+.19*prev[(i+37)%64];
+    if(v>=1){spikes[i]=1;next[i]=0}else next[i]=v;
+  }
+  return {v:next,spikes};
+}
+function initialNeurons(){return {v:new Float32Array(64),spikes:new Uint8Array(64)}}
+</script>
+<script id="worker" type="text/plain">
+let running=false;
+onmessage=e=>{
+ if(e.data.type!=='start'||running)return;
+ const {mode,difficulty,duration}=e.data;running=true;
+ let count=0,matches=0,best=null,bestNonce=null,steps=0,spikeTotal=0,gateTicks=0,state=initialNeurons(),recent=[],last=performance.now(),lastCount=0;
+ const start=last, header=makeHeader(),view=new DataView(header.buffer);
+ function report(done=false){
+  const now=performance.now(),elapsed=(now-start)/1000,rate=elapsed?count/elapsed:0,instant=(now-last)>0?(count-lastCount)*1000/(now-last):0;
+  postMessage({type:done?'done':'progress',mode,difficulty,duration,count,matches,best,bestNonce,steps,spikeTotal,gateTicks,spikes:Array.from(state.spikes),elapsed,rate,instant,recent});
+  last=now;lastCount=count;recent=[];
+ }
+ function batch(){
+  const until=Math.min(start+duration*1000,performance.now()+12);
+  while(performance.now()<until&&count<0x100000000){
+   let enabled=true;
+   if(mode==='neural'){
+    state=neuronStep(state,steps++);let s=0;for(const x of state.spikes)s+=x;spikeTotal+=s;enabled=s>=8;if(enabled)gateTicks++;
+   }
+   if(enabled)for(let k=0;k<16&&count<0x100000000;k++){
+    const nonce=count;view.setUint32(76,nonce,true);const h=displayHash(header);count++;
+    if(best===null||h<best){best=h;bestNonce=nonce}
+    if(isMatch(h,difficulty)){matches++;recent.push({nonce,hash:h});if(recent.length>10)recent.shift()}
+   }
+  }
+  const done=performance.now()-start>=duration*1000||count>=0x100000000;
+  if(done||performance.now()-last>=200)report(done);
+  if(done){running=false;close()}else setTimeout(batch,0)
+ }
+ batch();
+};
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let worker=null, url=null, snapshot=null, history=[], log=[], active=new Array(64).fill(0);
+const format=n=>Math.round(n).toLocaleString('en-US');
+const controls=['mode','difficulty','duration'];
+function updateStatus(running,message){$('status').textContent=message; controls.forEach(id=>$(id).disabled=running);$('start').disabled=running;$('stop').disabled=!running;$('reset').disabled=running;$('export').disabled=running||!snapshot}
+function paintCanvas(id,draw){const c=$(id),r=c.getBoundingClientRect();const dpr=Math.min(window.devicePixelRatio||1,2),w=Math.max(1,r.width),h=Math.max(1,r.height);c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);const ctx=c.getContext('2d');ctx.scale(dpr,dpr);draw(ctx,w,h)}
+function network(){paintCanvas('network',(c,w,h)=>{
+ const pts=Array.from({length:64},(_,i)=>{const a=i*2.39996323,r=Math.sqrt((i+.5)/64);return [w/2+Math.cos(a)*r*(w*.43),h/2+Math.sin(a)*r*(h*.40)]});
+ c.lineWidth=.65;for(let i=0;i<64;i++)for(const d of [63,53,37]){const j=(i+d)%64;c.strokeStyle=active[i]||active[j]?'#66874b9a':'#263949';c.beginPath();c.moveTo(...pts[i]);c.lineTo(...pts[j]);c.stroke()}
+ for(let i=0;i<64;i++){const [x,y]=pts[i];c.beginPath();c.arc(x,y,active[i]?5:3,0,Math.PI*2);c.fillStyle=active[i]?'#b6ee58':i<8?'#aa91fa':'#506a83';if(active[i]){c.shadowColor='#b6ee58';c.shadowBlur=10}c.fill();c.shadowBlur=0}
+ })}
+function chart(){paintCanvas('chart',(c,w,h)=>{const left=61,top=12,bottom=h-20,right=w-12,max=Math.max(1,...history.map(p=>p.instant));c.font='11px monospace';for(let i=0;i<3;i++){const y=top+(bottom-top)*i/2;c.strokeStyle='#263544';c.beginPath();c.moveTo(left,y);c.lineTo(right,y);c.stroke();c.fillStyle='#9baab8';c.fillText(format(max*(1-i/2)),5,y+4)}if(!history.length)return;const t=Math.max(.2,history.at(-1).elapsed);c.strokeStyle='#b6ee58';c.lineWidth=2;c.beginPath();history.forEach((p,i)=>{const x=left+(right-left)*p.elapsed/t,y=bottom-(bottom-top)*p.instant/max;i?c.lineTo(x,y):c.moveTo(x,y)});c.stroke();c.fillStyle='#9baab8';c.fillText(t.toFixed(1)+'s',right-32,h-5)})}
+function render(data){snapshot={...data};history.push({elapsed:data.elapsed,instant:data.instant});active=data.spikes;log=[...data.recent.slice().reverse(),...log].slice(0,20);
+ $('rate').textContent=format(data.rate)+' H/s';$('count').textContent=format(data.count);$('matches').textContent=format(data.matches);$('elapsed').textContent=data.elapsed.toFixed(1)+' s';$('best').textContent=data.best??'—';$('bestNonce').textContent='Nonce: '+(data.bestNonce??'—');$('spikeInfo').textContent=format(data.spikeTotal)+' cumulative spikes · 64 neurons';
+ const list=$('log');list.replaceChildren();if(!log.length){const li=document.createElement('li');li.textContent='No matches yet.';list.append(li)}else for(const item of log){const li=document.createElement('li');li.textContent='Nonce '+item.nonce+' · '+item.hash;list.append(li)}
+ network();chart();
+}
+function cleanWorker(){if(worker){worker.terminate();worker=null}if(url){URL.revokeObjectURL(url);url=null}}
+function finish(message){cleanWorker();updateStatus(false,message)}
+function reset(){snapshot=null;history=[];log=[];active=new Array(64).fill(0);$('rate').textContent='0 H/s';$('count').textContent='0';$('matches').textContent='0';$('elapsed').textContent='0.0 s';$('best').textContent='—';$('bestNonce').textContent='Nonce: —';$('spikeInfo').textContent='0 spikes · 64 neurons';$('log').replaceChildren();const li=document.createElement('li');li.textContent='No matches yet.';$('log').append(li);updateStatus(false,'Ready');network();chart()}
+$('start').onclick=()=>{
+ if(worker||document.hidden)return;reset();
+ try{url=URL.createObjectURL(new Blob([$('core').textContent,'\n',$('worker').textContent],{type:'text/javascript'}));worker=new Worker(url);worker.onmessage=e=>{render(e.data);if(e.data.type==='done')finish('Completed')};worker.onerror=()=>finish('Worker error');updateStatus(true,'Running');worker.postMessage({type:'start',mode:$('mode').value,difficulty:Number($('difficulty').value),duration:Number($('duration').value)})}catch(e){finish('Worker unavailable')}
+};
+$('stop').onclick=()=>finish('Stopped · last sample');$('reset').onclick=reset;
+$('export').onclick=()=>{if(!snapshot)return;const out={version:'0.1.0',model:'synthetic-64-LIF',hash:'SHA-256d',network:'offline-demo',...snapshot,history,log};const u=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='turna-neurominer-result.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&worker)finish('Stopped · tab hidden')});window.addEventListener('pagehide',cleanWorker);window.addEventListener('resize',()=>{network();chart()});reset();
+</script>
+</body></html>
