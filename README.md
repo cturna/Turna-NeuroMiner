@@ -1,10 +1,93 @@
-# Turna NeuroMiner v0.1.0
+<p align="center">
+  <img src="assets/neurominer-cover.png" alt="Turna NeuroMiner science-fiction concept: a cybernetic fruit fly with glowing neural connections" width="100%">
+</p>
 
-**CT Engineering · Biological Computing Research**
+<h1 align="center">🧠 Turna NeuroMiner</h1>
 
-A self-contained browser experiment for comparing conventional CPU double-SHA-256 proof-of-work with a synthetic spiking-neural gate. No dependencies, installation, accounts, API keys, wallet or mining pool.
+<p align="center"><strong>CT Engineering · Independent Hobby Research Lab</strong><br>
+<em>Curiosity is the protocol. Science is the adventure.</em></p>
 
-## Quick start
+<p align="center">
+  <img alt="Version 0.1.0" src="https://img.shields.io/badge/version-v0.1.0-8d70e8?style=flat-square">
+  <img alt="Experiment offline" src="https://img.shields.io/badge/experiment-offline-a3e635?style=flat-square">
+  <img alt="41 checks passed in local smoke test" src="https://img.shields.io/badge/local%20checks-41%20passed-2ea44f?style=flat-square">
+  <img alt="Bitcoin mined 0" src="https://img.shields.io/badge/BTC%20mined-0-f7931a?style=flat-square">
+</p>
+
+## 🚀 Why are we doing this?
+
+What happens when neuroscience meets cryptography on an electronics engineer's workbench?
+
+**Turna NeuroMiner** is a curiosity-driven, independent hobby project. We enjoy exploring emerging technology, learning how it works, and building small experiments instead of just reading headlines. The objective is to learn, measure, challenge assumptions and keep up with technology — not to promise a new way to get rich.
+
+Our inspiration is the open fruit-fly connectome research. Our first experiment compares conventional CPU double-SHA-256 proof-of-work with a synthetic spiking-neural gate, in a self-contained browser application. No dependencies, accounts, API keys, wallet or mining pool.
+
+> **No Lambo. Just lab coats.** 🔬
+
+![Science-fiction concept art of a curious fruit fly investigating a glowing neural network on a futuristic electronics bench](assets/neuro-lab.png)
+
+*AI-generated concept art for the lab aesthetic — not a photograph of experimental hardware, a real neural topology, or proof of biological mining.*
+
+## 🛰️ Mission control
+
+| Experiment | Status |
+|---|---|
+| Offline CPU SHA-256d | ✅ Implemented |
+| Synthetic 64-neuron LIF-style gate | ✅ Implemented |
+| Live metrics and JSON export | ✅ Implemented |
+| Bitcoin genesis hash validation | ✅ Verified |
+| RC540 event-preview experiment | ✅ Software test, synthetic input |
+| Actual fruit-fly connectome import | 🧪 Planned |
+| CUDA and instrumented energy measurement | 🧪 Planned |
+| Real BTC mining / earnings | 🚫 Not implemented |
+
+## ₿ Bitcoin corner
+
+- **0 BTC mined. 41 checks passed. Infinite curiosity.** (Well, limited by the coffee supply.)
+- Our fly does not HODL; it spikes.
+- The only thing we are mining today is knowledge.
+- To the moon? First, let's get the test bench working. 🌕
+
+## 🧬 Science behind the experiment
+
+| Research | What actually exists |
+|---|---|
+| [FlyWire, 2024](https://join.flywire.ai/) | 139,255 proofread neurons and 50M+ synapses from an adult female fruit fly |
+| [Shiu et al., Nature, 2024](https://www.nature.com/articles/s41586-024-07763-9) | A connectome-based LIF model used to study real feeding and grooming circuits |
+| [MaleCNS, 2026](https://research.google/pubs/sexual-dimorphism-in-the-complete-connectome-of-the-drosophila-male-central-nervous-system/) | 166,691 annotated neurons across an adult male central nervous system |
+| [Brainoware, 2023](https://www.nature.com/articles/s41928-023-01069-w) | Experimental biological reservoir computing, not cryptocurrency mining |
+| [Event-based vibration monitoring, IEEE, 2021](https://doi.org/10.1109/AICAS51828.2021.9458403) | A research prototype for machine signal analysis using spiking neural networks |
+
+We have a [research notebook](docs/RESEARCH.md) with original papers,
+official dataset sizes, model choices, and what is established versus
+speculative. HashFly's reported biological efficiency is a hypothesis,
+not independently measured biological mining performance.
+
+## 🔧 Mission one: make it useful on our workbench
+
+The **RC540 Motor Dyno telemetry pilot** tests whether event-aware sampling
+can keep important RPM transitions for visualization while sending fewer
+preview points. It is an offline, read-only experiment: raw records remain
+intact, and neither the motor nor any safety system is controlled.
+
+![Reproducible RPM event-retention benchmark](assets/dyno-benchmark.png)
+
+| Selector | Mean preview sample reduction | Event windows ≥90% retained | Missing samples kept |
+|---|---:|---:|---:|
+| Periodic 4 Hz | 79.58% | 6/18 | 30/30 |
+| Budget-matched conventional delta | 78.69% | 18/18 | 30/30 |
+| LIF-inspired | 79.47% | 18/18 | 30/30 |
+
+**Actual software results, synthetic RPM input.** Three runs of 2,400
+samples, same event pattern, different noise seeds, separate threshold
+calibration seed. Both event methods performed well; we cannot claim
+general superiority for the neural approach. Nine Python unit tests passed.
+
+[Run the pilot yourself](experiments/dyno/README.md) ·
+[Benchmark JSON](experiments/dyno/budget_matched_results.json) ·
+[Safe real-world follow-up](docs/ROADMAP.md#next-real-bench-test-no-rotating-motor-required)
+
+## ⚡ Quick start
 
 1. Download/open `index.html` in a recent Chrome, Firefox or Edge browser.
 2. Select **Neural-gated CPU** or **CPU baseline**.
@@ -20,7 +103,7 @@ python3 -m http.server 8080 --bind 127.0.0.1
 
 Open http://127.0.0.1:8080. Hashing starts only after clicking Start, uses one worker, stops at timeout or when the tab is hidden, and has no network connection. The app does not fetch the research dataset.
 
-## Architecture
+## ⚙️ Experimental architecture
 
 ```mermaid
 flowchart LR
@@ -47,7 +130,7 @@ valid hashes or improve their probability. This is not a GPU benchmark, real
 biological computing or a claim of improved energy efficiency. Actual
 performance varies across machines, browsers and thermal state.
 
-## Validation
+## 🔬 Validation
 
 Run with Node.js 20+ (no npm install):
 
@@ -71,14 +154,22 @@ A short local Node worker trial on 2026-12-27 returned:
 development environment, not stable performance measurements or browser/GPU
 benchmarks.
 
-## Future work
+## 🧪 Future missions
 
-- Import an attributed subset of the [MaleCNS connectome](https://male-cns.janelia.org/download/) (CC BY) instead of the synthetic network.
-- Add a separately validated sparse GPU neural simulation for CUDA-capable devices.
-- Measure power and energy with actual hardware instrumentation, report J/hash with uncertainty.
-- Separate a research simulation from any future real mining integration.
+| Release | Mission |
+|---|---|
+| v0.2 | Real, attributed connectome subset loader and visualization |
+| v0.3 | Reproduce an existing published LIF experiment against reference data |
+| v0.4 | CPU/GPU comparison using Brian2CUDA or GeNN; independent dual-GPU jobs |
+| v0.5 | Proper matched controls, repeated benchmarks and actual power measurements |
+| v0.6 | Optional bit-exact spiking-logic research — truth tables first |
 
-## Türkçe
+[Full engineering roadmap](docs/ROADMAP.md), including test gates and a
+read-only practical application in Motor Dyno, BatteryLAB and CNC Studio.
+
+## 🇹🇷 Türkçe — Neden yapıyoruz?
+
+Meraktan, hobi olarak ve teknolojiden geri kalmamak için araştırıyoruz. Burada amaç kolay para kazanmak değil; yeni teknolojileri öğrenmek, denemek ve gerçek ölçümlerle anlamak. Sinekten Bitcoin çıkarmak şimdilik bilim kurgu, ama testlerden geçmek gerçek! 😄
 
 Bu ilk sürüm 64 yapay nöronun SHA-256d hesaplamasını ne zaman başlatacağını
 belirlediği basit bir deneydir. Hesaplamayı nöronlar değil CPU gerçekleştirir.
@@ -86,7 +177,17 @@ Gerçek Bitcoin madenciliği, cüzdan, havuz veya CUDA yoktur. İki modu aynı s
 zorlukta çalıştırarak hızlarını karşılaştırabilirsin. Enerji verimliliği bu
 sürümde ölçülmez.
 
-## References
+Motor Dyno için 20 Hz RPM olay-seçici prototipinde üç sentetik gürültü
+koşulunda %79,47 önizleme örneği azaltımı ve 18/18 olay penceresi korunumu
+elde edildi. Klasik delta yöntemi de 18/18 sonucuna ulaştı. Gerçek motor veya
+sensör ölçümü henüz yapılmadı; önce sinyal jeneratörü ile güvenli, düşük enerjili
+tekrar oynatma verisi alınacak. Ham kayıtlar asla atılmayacak.
+
+## 📚 Research references
 
 - [Google Research: mapping the complete male fruit fly brain](https://research.google/blog/a-connectomics-milestone-mapping-the-complete-male-fruit-fly-brain/)
 - [MaleCNS dataset](https://male-cns.janelia.org/)
+
+---
+
+<p align="center"><em>Experiment. Measure. Learn. Repeat.</em><br>Made for curious minds, by CT Engineering. 🧠 ⚡</p>

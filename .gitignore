@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+data/raw/
+experiments/dyno/*_preview*.csv
+experiments/dyno/*_preview.json
+experiments/dyno/result-new.json
+experiments/dyno/matched-new.json

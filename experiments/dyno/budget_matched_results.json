@@ -1,0 +1,229 @@
+{
+  "source": "SYNTHETIC_20HZ_DIFFERENT_NOISE_SEEDS_SAME_EVENT_PATTERN",
+  "calibration": {
+    "seed": 41,
+    "lif_kept": 493,
+    "delta_threshold_rpm": 125,
+    "delta_kept": 490,
+    "threshold_grid_rpm": [
+      75,
+      350,
+      5
+    ]
+  },
+  "runs": [
+    {
+      "seed": 42,
+      "results": {
+        "periodic_4hz": {
+          "raw_samples": 2400,
+          "kept_samples": 490,
+          "retention_pct": 20.42,
+          "reduction_pct": 79.58,
+          "triggers": 0,
+          "missing_preserved": 10,
+          "missing_total": 10,
+          "event_retention_pct": {
+            "up_ramp": 21.95,
+            "down_ramp": 23.81,
+            "one_sample_spike": 100.0,
+            "oscillation": 20.99,
+            "slow_ramp": 21.31,
+            "missing_signal": 100.0
+          },
+          "event_windows_at_least_90_pct": 2,
+          "event_windows_total": 6
+        },
+        "matched_delta": {
+          "raw_samples": 2400,
+          "kept_samples": 496,
+          "retention_pct": 20.67,
+          "reduction_pct": 79.33,
+          "triggers": 157,
+          "missing_preserved": 10,
+          "missing_total": 10,
+          "event_retention_pct": {
+            "up_ramp": 100.0,
+            "down_ramp": 100.0,
+            "one_sample_spike": 100.0,
+            "oscillation": 100.0,
+            "slow_ramp": 100.0,
+            "missing_signal": 100.0
+          },
+          "event_windows_at_least_90_pct": 6,
+          "event_windows_total": 6
+        },
+        "lif": {
+          "raw_samples": 2400,
+          "kept_samples": 494,
+          "retention_pct": 20.58,
+          "reduction_pct": 79.42,
+          "triggers": 123,
+          "missing_preserved": 10,
+          "missing_total": 10,
+          "event_retention_pct": {
+            "up_ramp": 100.0,
+            "down_ramp": 100.0,
+            "one_sample_spike": 100.0,
+            "oscillation": 100.0,
+            "slow_ramp": 100.0,
+            "missing_signal": 100.0
+          },
+          "event_windows_at_least_90_pct": 6,
+          "event_windows_total": 6
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "results": {
+        "periodic_4hz": {
+          "raw_samples": 2400,
+          "kept_samples": 490,
+          "retention_pct": 20.42,
+          "reduction_pct": 79.58,
+          "triggers": 0,
+          "missing_preserved": 10,
+          "missing_total": 10,
+          "event_retention_pct": {
+            "up_ramp": 21.95,
+            "down_ramp": 23.81,
+            "one_sample_spike": 100.0,
+            "oscillation": 20.99,
+            "slow_ramp": 21.31,
+            "missing_signal": 100.0
+          },
+          "event_windows_at_least_90_pct": 2,
+          "event_windows_total": 6
+        },
+        "matched_delta": {
+          "raw_samples": 2400,
+          "kept_samples": 498,
+          "retention_pct": 20.75,
+          "reduction_pct": 79.25,
+          "triggers": 160,
+          "missing_preserved": 10,
+          "missing_total": 10,
+          "event_retention_pct": {
+            "up_ramp": 100.0,
+            "down_ramp": 100.0,
+            "one_sample_spike": 100.0,
+            "oscillation": 100.0,
+            "slow_ramp": 100.0,
+            "missing_signal": 100.0
+          },
+          "event_windows_at_least_90_pct": 6,
+          "event_windows_total": 6
+        },
+        "lif": {
+          "raw_samples": 2400,
+          "kept_samples": 493,
+          "retention_pct": 20.54,
+          "reduction_pct": 79.46,
+          "triggers": 120,
+          "missing_preserved": 10,
+          "missing_total": 10,
+          "event_retention_pct": {
+            "up_ramp": 100.0,
+            "down_ramp": 100.0,
+            "one_sample_spike": 100.0,
+            "oscillation": 100.0,
+            "slow_ramp": 100.0,
+            "missing_signal": 100.0
+          },
+          "event_windows_at_least_90_pct": 6,
+          "event_windows_total": 6
+        }
+      }
+    },
+    {
+      "seed": 44,
+      "results": {
+        "periodic_4hz": {
+          "raw_samples": 2400,
+          "kept_samples": 490,
+          "retention_pct": 20.42,
+          "reduction_pct": 79.58,
+          "triggers": 0,
+          "missing_preserved": 10,
+          "missing_total": 10,
+          "event_retention_pct": {
+            "up_ramp": 21.95,
+            "down_ramp": 23.81,
+            "one_sample_spike": 100.0,
+            "oscillation": 20.99,
+            "slow_ramp": 21.31,
+            "missing_signal": 100.0
+          },
+          "event_windows_at_least_90_pct": 2,
+          "event_windows_total": 6
+        },
+        "matched_delta": {
+          "raw_samples": 2400,
+          "kept_samples": 540,
+          "retention_pct": 22.5,
+          "reduction_pct": 77.5,
+          "triggers": 164,
+          "missing_preserved": 10,
+          "missing_total": 10,
+          "event_retention_pct": {
+            "up_ramp": 100.0,
+            "down_ramp": 100.0,
+            "one_sample_spike": 100.0,
+            "oscillation": 100.0,
+            "slow_ramp": 100.0,
+            "missing_signal": 100.0
+          },
+          "event_windows_at_least_90_pct": 6,
+          "event_windows_total": 6
+        },
+        "lif": {
+          "raw_samples": 2400,
+          "kept_samples": 491,
+          "retention_pct": 20.46,
+          "reduction_pct": 79.54,
+          "triggers": 121,
+          "missing_preserved": 10,
+          "missing_total": 10,
+          "event_retention_pct": {
+            "up_ramp": 100.0,
+            "down_ramp": 100.0,
+            "one_sample_spike": 100.0,
+            "oscillation": 100.0,
+            "slow_ramp": 100.0,
+            "missing_signal": 100.0
+          },
+          "event_windows_at_least_90_pct": 6,
+          "event_windows_total": 6
+        }
+      }
+    }
+  ],
+  "summary": {
+    "periodic_4hz": {
+      "mean_retention_pct": 20.42,
+      "mean_reduction_pct": 79.58,
+      "windows_covered": 6,
+      "windows_total": 18,
+      "missing_samples_preserved": 30,
+      "missing_samples_total": 30
+    },
+    "matched_delta": {
+      "mean_retention_pct": 21.31,
+      "mean_reduction_pct": 78.69,
+      "windows_covered": 18,
+      "windows_total": 18,
+      "missing_samples_preserved": 30,
+      "missing_samples_total": 30
+    },
+    "lif": {
+      "mean_retention_pct": 20.53,
+      "mean_reduction_pct": 79.47,
+      "windows_covered": 18,
+      "windows_total": 18,
+      "missing_samples_preserved": 30,
+      "missing_samples_total": 30
+    }
+  },
+  "limitation": "Synthetic scenarios with same event pattern; not independent hardware trials. No superiority or physical energy claim."
+}

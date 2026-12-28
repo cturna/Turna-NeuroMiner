@@ -1,0 +1,63 @@
+{
+  "source": "SYNTHETIC_20HZ_SEED42",
+  "methods": {
+    "periodic": {
+      "raw_samples": 2400,
+      "kept_samples": 251,
+      "retention_pct": 10.46,
+      "reduction_pct": 89.54,
+      "triggers": 0,
+      "missing_preserved": 10,
+      "missing_total": 10,
+      "event_retention_pct": {
+        "up_ramp": 12.2,
+        "down_ramp": 14.29,
+        "one_sample_spike": 0.0,
+        "oscillation": 11.11,
+        "slow_ramp": 11.48,
+        "missing_signal": 100.0
+      },
+      "event_windows_at_least_90_pct": 1,
+      "event_windows_total": 6
+    },
+    "delta": {
+      "raw_samples": 2400,
+      "kept_samples": 430,
+      "retention_pct": 17.92,
+      "reduction_pct": 82.08,
+      "triggers": 125,
+      "missing_preserved": 10,
+      "missing_total": 10,
+      "event_retention_pct": {
+        "up_ramp": 100.0,
+        "down_ramp": 100.0,
+        "one_sample_spike": 100.0,
+        "oscillation": 100.0,
+        "slow_ramp": 11.48,
+        "missing_signal": 100.0
+      },
+      "event_windows_at_least_90_pct": 5,
+      "event_windows_total": 6
+    },
+    "lif": {
+      "raw_samples": 2400,
+      "kept_samples": 494,
+      "retention_pct": 20.58,
+      "reduction_pct": 79.42,
+      "triggers": 123,
+      "missing_preserved": 10,
+      "missing_total": 10,
+      "event_retention_pct": {
+        "up_ramp": 100.0,
+        "down_ramp": 100.0,
+        "one_sample_spike": 100.0,
+        "oscillation": 100.0,
+        "slow_ramp": 100.0,
+        "missing_signal": 100.0
+      },
+      "event_windows_at_least_90_pct": 6,
+      "event_windows_total": 6
+    }
+  },
+  "limitations": "Offline preview only; not a calibrated sensor or safety control."
+}
