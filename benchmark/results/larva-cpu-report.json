@@ -1,0 +1,97 @@
+{
+  "metadata": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cpu": "",
+    "graph_sha256": "b7549bf5a80b979bfd8fa9e960e50615d5fadefb98b5a6379375fc338597e9c1",
+    "g++": "g++ (Debian 14.2.0-19) 14.2.0",
+    "cpu_only": true,
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor"
+  },
+  "results": [
+    {
+      "backend": "cpu",
+      "device": "CPU",
+      "nodes": 2952,
+      "directed_pairs": 110677,
+      "copies": 1,
+      "steps": 500,
+      "repeats": 5,
+      "cpu_threads": 1,
+      "median_ms": 59.249146,
+      "p95_ms": 65.876132,
+      "node_steps_per_s": 24911751.47,
+      "edge_checks_per_s": 933996584.5,
+      "total_spikes": 1135,
+      "active_nodes": 30,
+      "state_digest_fnv1a64": "d000b8d119726734",
+      "exact_cpu_reference": true,
+      "device_vram_bytes": 0,
+      "allocated_cuda_array_bytes": 0,
+      "times_ms_sorted": [
+        51.010834,
+        57.480631,
+        59.249146,
+        65.199758,
+        65.876132
+      ],
+      "mode": "sequential"
+    },
+    {
+      "backend": "cpu",
+      "device": "CPU",
+      "nodes": 11808,
+      "directed_pairs": 442708,
+      "copies": 4,
+      "steps": 500,
+      "repeats": 5,
+      "cpu_threads": 1,
+      "median_ms": 260.035036,
+      "p95_ms": 310.65665,
+      "node_steps_per_s": 22704632.77,
+      "edge_checks_per_s": 851246829.7,
+      "total_spikes": 4540,
+      "active_nodes": 120,
+      "state_digest_fnv1a64": "37cd670c96fc7a5",
+      "exact_cpu_reference": true,
+      "device_vram_bytes": 0,
+      "allocated_cuda_array_bytes": 0,
+      "times_ms_sorted": [
+        233.094421,
+        250.740059,
+        260.035036,
+        261.953743,
+        310.65665
+      ],
+      "mode": "sequential"
+    },
+    {
+      "backend": "cpu",
+      "device": "CPU",
+      "nodes": 47232,
+      "directed_pairs": 1770832,
+      "copies": 16,
+      "steps": 500,
+      "repeats": 5,
+      "cpu_threads": 1,
+      "median_ms": 1039.314806,
+      "p95_ms": 1080.767176,
+      "node_steps_per_s": 22722662.92,
+      "edge_checks_per_s": 851922819.6,
+      "total_spikes": 18160,
+      "active_nodes": 480,
+      "state_digest_fnv1a64": "f1c10cbae7805d25",
+      "exact_cpu_reference": true,
+      "device_vram_bytes": 0,
+      "allocated_cuda_array_bytes": 0,
+      "times_ms_sorted": [
+        1012.37329,
+        1037.113974,
+        1039.314806,
+        1066.324748,
+        1080.767176
+      ],
+      "mode": "sequential"
+    }
+  ],
+  "timing": "Median synchronized wall time; excludes allocation/upload/download and reference check; includes launches; one full warmup; no energy or hashrate claim."
+}

@@ -37,6 +37,8 @@ per attempt. We will not claim any neural advantage without matched controls.
 
 ## Real dataset acquisition
 
+**v0.3 update:** Winding et al. (2023) larval supplementary matrix was actually downloaded, checksum-verified and simulated structurally. See [bench and provenance](../benchmark/README.md). This is separate from the adult datasets below and is not calibrated physiology.
+
 [Official MaleCNS downloads](https://male-cns.janelia.org/download/) (CC BY)
 describe these v1.0 files:
 
@@ -46,8 +48,7 @@ describe these v1.0 files:
 | body-neurotransmitters-male-cns-v1.0.feather | 42 MB |
 | connectome-weights-male-cns-v1.0-minconf-0.5.feather | 1.1 GB |
 
-This is a **planned** import; no real connectome is bundled or has been
-simulated by Turna NeuroMiner yet. Use a small, reproducible induced circuit
+The adult MaleCNS import remains **planned**; no adult dataset has been validated by Turna NeuroMiner yet. Use a small, reproducible induced circuit
 rather than loading the full image volumes. Preserve neuron IDs, source version,
 file SHA-256, directed connection counts, annotations, source URL and CC BY
 attribution. Validate schema and distinguish missing/predicted transmitter
@@ -59,6 +60,8 @@ its matching FlyWire dataset, not by blindly reusing its parameters on a
 different MaleCNS circuit.
 
 ## Implementation candidates
+
+The v0.3 native C++/CUDA shared fixed-point CSR kernel is implemented. CPU mode has been measured, GPU compilation and physical testing remain pending.
 
 - [Brian2CUDA](https://github.com/brian-team/brian2cuda) (Python/C++/CUDA) for GPU
   spiking simulation; check installed CUDA/driver and license compatibility.

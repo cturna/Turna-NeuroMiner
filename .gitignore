@@ -11,3 +11,6 @@ lab/synthetic_trace.json
 local-graph.json
 experiments/dyno/replay-result.json
 experiments/dyno/replay-result.png
+benchmark/data/
+benchmark/build/
+benchmark/results-local/

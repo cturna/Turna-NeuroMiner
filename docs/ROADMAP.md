@@ -7,10 +7,17 @@ Status: 2026-12-29. This is a staged research roadmap, not a delivery guarantee.
 | v0.1.0 | Browser SHA-256d proof-of-work demo and synthetic 64-neuron gate | 41 automated checks; no mining network |
 | v0.1 research pilot | Offline RC540 RPM event preview | Reproducible 20 Hz synthetic test, conventional baselines, CSV replay; no equipment control |
 | v0.2 | Bounded local CSV/Feather importer, interactive NeuroLab and plotted deterministic run (implemented) | Fixture tests pass; full official dataset and biological dynamics validation remain pending |
-| v0.3 | Reproduce an identified published LIF sensorimotor experiment on matching FlyWire data | Spike-rates/timing compared with paper and independent reference; record all assumptions and uncertainties |
-| v0.4 | Separate CUDA spiking backend; test one GPU first, then independent workloads on two GPUs | CPU/GPU output comparison over fixed seeds, VRAM and runtime measurements; no assumption that two 6 GB cards behave as a single 12 GB allocation |
+| v0.3 | Real larval connectome matrix, native C++/CUDA CSR benchmark | CPU baseline measured and independent model match; CUDA source implemented, not compiled or measured |
+| v0.4 | Measure RTX 3050s; reproduce published sensorimotor model on matching adult FlyWire data | Exact CPU/GPU comparison; runtime and energy, signed physiological model and reference signals; independent 6 GB devices |
 | v0.5 | Proper benchmark harness for CPU SHA-256d, always-on and gate controls; wall-power logging | Same headers, nonce sets and duration; fixed/delta/random gate controls with matched budgets; repeated warm and cold runs; report median and spread, J/hash and boundary |
 | v0.6 | Optional digital spiking-logic research | Start with XOR, AND, full adder truth tables; bit-exact reference vectors before exploring a larger hash circuit; separate research from practical deployment |
+
+## v0.3 implementation evidence
+
+- Winding et al. (2023) actual supplementary larval matrix: 2,952 IDs, 110,677 directed pairs, 352,611 summed synapse counts.
+- Native CPU: 500 steps / median 59.25 ms, independent SciPy result exactly matches C++ digest and 1,135 artificial spikes.
+- Native CUDA shared kernel and dual-device runner prepared; no GPU or nvcc here. [Reproduction and actual results](../benchmark/README.md).
+- Next: run RTX 3050 benchmark, record device power and compare with CPU; then acquire adult versioned data and validate functional model.
 
 ## v0.2 implementation evidence
 

@@ -1,0 +1,33 @@
+{
+  "source_url": "https://raw.githubusercontent.com/brain-networks/larval-drosophila-connectome/main/Supplementary-Data-S1.zip",
+  "publication": "https://doi.org/10.1126/science.add9330",
+  "source_sha256": "8c1f43809ed5d527ba61b154e377cc21da26383a75eda8aab85ce05607a72a4c",
+  "source_matrix": "Supplementary-Data-S1/all-all_connectivity_matrix.csv",
+  "neurons": 2952,
+  "directed_pairs": 110677,
+  "synapse_count_sum": 352611,
+  "self_pairs": 537,
+  "max_pair_synapses": 121,
+  "sensory_annotations_in_matrix": 430,
+  "stimulated_ids": [
+    "37365",
+    "40045",
+    "40152",
+    "766246",
+    "891237",
+    "900032",
+    "902038",
+    "902877",
+    "945309",
+    "946481",
+    "1011675",
+    "1347886",
+    "1351125",
+    "1367171",
+    "1375101",
+    "1377586"
+  ],
+  "graph_sha256": "b7549bf5a80b979bfd8fa9e960e50615d5fadefb98b5a6379375fc338597e9c1",
+  "scope": "All-all supplementary matrix; not all 3016 paper neurons or 548000 reported synapses.",
+  "model": "Unsigned structural counts, artificial stimulation; not measured physiology."
+}

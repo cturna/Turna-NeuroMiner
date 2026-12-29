@@ -8,7 +8,7 @@
 <em>Curiosity is the protocol. Science is the adventure.</em></p>
 
 <p align="center">
-  <img alt="Version 0.2.0" src="https://img.shields.io/badge/version-v0.2.0-8d70e8?style=flat-square">
+  <img alt="Version 0.3.0" src="https://img.shields.io/badge/version-v0.3.0-8d70e8?style=flat-square">
   <img alt="Experiment offline" src="https://img.shields.io/badge/experiment-offline-a3e635?style=flat-square">
   <img alt="41 checks passed in local smoke test" src="https://img.shields.io/badge/local%20checks-41%20passed-2ea44f?style=flat-square">
   <img alt="Bitcoin mined 0" src="https://img.shields.io/badge/BTC%20mined-0-f7931a?style=flat-square">
@@ -37,8 +37,9 @@ Our inspiration is the open fruit-fly connectome research. Our first experiment 
 | Live metrics and JSON export | ✅ Implemented |
 | Bitcoin genesis hash validation | ✅ Verified |
 | RC540 event-preview experiment | ✅ Software test, synthetic input |
-| Connectome import + live neural visualization | ✅ Fixture-tested; actual dataset pending |
-| CUDA and instrumented energy measurement | 🧪 Planned |
+| Connectome import + live neural visualization | ✅ Fixture-tested; real larval matrix processed |
+| Native CPU/CUDA structural simulation | ✅ CPU measured; CUDA prepared, GPU test pending |
+| Instrumented energy measurement | 🧪 Planned |
 | Real BTC mining / earnings | 🚫 Not implemented |
 
 ## ₿ Bitcoin corner
@@ -47,6 +48,25 @@ Our inspiration is the open fruit-fly connectome research. Our first experiment 
 - Our fly does not HODL; it spikes.
 - The only thing we are mining today is knowledge.
 - To the moon? First, let's get the test bench working. 🌕
+
+## 🧬 v0.3 — real biological data & CUDA performance
+
+Actual **Drosophila larval EM-reconstructed connectivity** from [Winding et al., Science 2023](https://doi.org/10.1126/science.add9330). The paper describes 3,016 neurons / 548,000 synapses; the specific all-all matrix used here has **2,952 neurons, 110,677 directed pairs and 352,611 summed synapse counts**. We downloaded the real supplementary archive, checked SHA-256, and preserved original neuron IDs. The network layout/activation model is not validated biological physiology.
+
+![Real Drosophila adjacency, outgoing degree distribution, simulated spike raster, and measured CPU throughput](assets/real-connectome.png)
+
+| Native benchmark · 500 steps, 5 repeats | Nodes | Median | Million edge checks/s |
+|---|---:|---:|---:|
+| Actual larval matrix, one CPU thread | 2,952 | 59.25 ms | 934.0 |
+| 4 independent copies | 11,808 | 260.04 ms | 851.2 |
+| 16 independent copies | 47,232 | 1,039.31 ms | 851.9 |
+| RTX 3050 #0 / #1 | — | Not measured | — |
+
+CPU: virtualized AMD EPYC 9V74, one thread; native C++ and independent SciPy reference matched exactly (1,135 modeled spikes). Larger loads replicate the same topology, not larger biological brains. No CUDA device/toolkit in the development environment, so no fabricated GPU performance numbers. The native CUDA benchmark shares the same integer model and checks every output against the CPU reference. It can run each RTX 3050 separately or independent jobs simultaneously.
+
+[**Run on our dual RTX 3050 Ubuntu server**](benchmark/README.md) · [Measured JSON](benchmark/results/larva-cpu-report.json) · [Dataset provenance](benchmark/results/larva-dataset.json)
+
+The original dataset is acquired locally (checksum-pinned). The converter also generates a 128-node real structural subgraph to load in the live NeuroLab. Zero Bitcoin mined: the fly gets research funding in coffee, not crypto. ☕
 
 ## 🧠 v0.2 — interactive NeuroLab
 
@@ -192,9 +212,9 @@ benchmarks.
 
 | Release | Mission |
 |---|---|
-| v0.2 | Loader and viewer implemented; official data acquisition/validation pending |
-| v0.3 | Reproduce an existing published LIF experiment against reference data |
-| v0.4 | CPU/GPU comparison using Brian2CUDA or GeNN; independent dual-GPU jobs |
+| v0.2 | Loader and viewer implemented |
+| v0.3 | Real larval structural data, native CPU benchmark, CUDA backend (GPU validation pending) |
+| v0.4 | Actual RTX 3050 measurements; adult FlyWire/MaleCNS and published physiological LIF reproduction |
 | v0.5 | Proper matched controls, repeated benchmarks and actual power measurements |
 | v0.6 | Optional bit-exact spiking-logic research — truth tables first |
 
@@ -207,11 +227,11 @@ Meraktan, hobi olarak ve teknolojiden geri kalmamak için araştırıyoruz. Bura
 
 Bu ilk sürüm 64 yapay nöronun SHA-256d hesaplamasını ne zaman başlatacağını
 belirlediği basit bir deneydir. Hesaplamayı nöronlar değil CPU gerçekleştirir.
-Gerçek Bitcoin madenciliği, cüzdan, havuz veya CUDA yoktur. İki modu aynı süre ve
+Tarayıcıdaki deneyde gerçek Bitcoin madenciliği, cüzdan, havuz veya CUDA yoktur. İki modu aynı süre ve
 zorlukta çalıştırarak hızlarını karşılaştırabilirsin. Enerji verimliliği bu
 sürümde ölçülmez. v0.2 ile nöron ağı, spike raster, membran durumu ve
 popülasyon aktivitesi canlı grafiklerde görülebilir. Gerçek bağlantı verisi
-için yerel CSV/Feather yükleyici hazır; biyolojik veri ile doğrulama henüz yok.
+için yerel CSV/Feather yükleyici hazır. v0.3 ile gerçek larva bağlantı matrisi işlendi ve CPU testi yapıldı; CUDA çekirdeği hazır fakat GPU testi henüz yapılmadı. Biyolojik dinamikler doğrulanmış değildir.
 
 Motor Dyno için 20 Hz RPM olay-seçici prototipinde üç sentetik gürültü
 koşulunda %79,47 önizleme örneği azaltımı ve 18/18 olay penceresi korunumu

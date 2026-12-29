@@ -52,3 +52,11 @@ python -m unittest -v
 
 Reference: [Berg et al., Cell (2026)](https://research.google/pubs/sexual-dimorphism-in-the-complete-connectome-of-the-drosophila-male-central-nervous-system/).
 Data credit: FlyEM (HHMI Janelia), University of Cambridge, MRC Laboratory of Molecular Biology and Google Research. Official data attribution is required when sharing a derived real subset.
+
+## Real larval brain (v0.3)
+
+For an already-tested public supplementary dataset, use
+[`benchmark/prepare_larva.py`](../benchmark/README.md) to fetch and verify
+Winding et al. 2023's actual Drosophila larval connection matrix. It creates
+`benchmark/data/larva-viewer.json` for NeuroLab and the full native benchmark
+graph. Adult MaleCNS remains a separate, not-yet-validated dataset.
