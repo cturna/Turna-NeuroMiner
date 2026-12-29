@@ -1,16 +1,33 @@
 # Mission plan — from curiosity to useful experiments
 
-Status: 2026-12-28. This is a staged research roadmap, not a delivery guarantee.
+Status: 2026-12-29. This is a staged research roadmap, not a delivery guarantee.
 
 | Milestone | What we will build | Evidence / acceptance gate |
 |---|---|---|
 | v0.1.0 | Browser SHA-256d proof-of-work demo and synthetic 64-neuron gate | 41 automated checks; no mining network |
 | v0.1 research pilot | Offline RC540 RPM event preview | Reproducible 20 Hz synthetic test, conventional baselines, CSV replay; no equipment control |
-| v0.2 | Real FlyWire / MaleCNS loader, reproducible small graph and visualization | Dataset source/license/version/hash, actual node and edge counts, fixture-level importer tests, no synthetic graph labeled biological |
+| v0.2 | Bounded local CSV/Feather importer, interactive NeuroLab and plotted deterministic run (implemented) | Fixture tests pass; full official dataset and biological dynamics validation remain pending |
 | v0.3 | Reproduce an identified published LIF sensorimotor experiment on matching FlyWire data | Spike-rates/timing compared with paper and independent reference; record all assumptions and uncertainties |
 | v0.4 | Separate CUDA spiking backend; test one GPU first, then independent workloads on two GPUs | CPU/GPU output comparison over fixed seeds, VRAM and runtime measurements; no assumption that two 6 GB cards behave as a single 12 GB allocation |
 | v0.5 | Proper benchmark harness for CPU SHA-256d, always-on and gate controls; wall-power logging | Same headers, nonce sets and duration; fixed/delta/random gate controls with matched budgets; repeated warm and cold runs; report median and spread, J/hash and boundary |
 | v0.6 | Optional digital spiking-logic research | Start with XOR, AND, full adder truth tables; bit-exact reference vectors before exploring a larger hash circuit; separate research from practical deployment |
+
+## v0.2 implementation evidence
+
+- Interactive schematic topology, spike raster, normalized membrane state and
+  population activity: [NeuroLab](../lab/README.md).
+- 96 synthetic nodes, 480 directed edges, 12,129 spikes in 1,000 steps,
+  all 96 active at least once; zero drive control remains silent.
+- [Connectome import](../connectome/README.md): 9 tests pass including
+  Feather v2, large string IDs, aggregation and truncation metadata.
+- RC540 [annotated CSV replay](../experiments/dyno/README.md) adds four tests
+  and a reproducible optional capture PNG.
+- Real browser layout validation blocked by unavailable Chromium; mock DOM
+  interaction contract and JavaScript simulation tests passed.
+
+Next gate: run the bounded importer on the actual official local MaleCNS
+edge file with verified schema and source provenance. Do not label its
+structural visualization a biologically calibrated brain simulation.
 
 ## Practical pilot: RC540 Motor Dyno
 

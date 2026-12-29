@@ -1,0 +1,25 @@
+import fs from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+const html=fs.readFileSync(new URL('./neuro-lab.html',import.meta.url),'utf8');
+const core=html.match(/<script id="graphcore"[^>]*>([\s\S]*?)<\/script>/)[1];
+const c=vm.createContext({});vm.runInContext(core,c);
+const {validateGraph,demoGraph,initState,advance,sample}=c;
+const demo=validateGraph(demoGraph());
+assert.equal(demo.nodes.length,96);assert.equal(demo.edges.length,480);
+let s=initState(demo);
+for(let i=0;i<100;i++)advance(demo,s,{mode:'off'});
+assert.equal(s.total,0);
+s=initState(demo);const seen=new Set(),samples=[];
+for(let i=0;i<1000;i++){advance(demo,s);s.spikes.forEach((v,j)=>{if(v)seen.add(j)});samples.push(sample(s,8))}
+assert(s.total>0);assert(seen.size>8);
+let s2=initState(demo);for(let i=0;i<1000;i++)advance(demo,s2);
+assert.equal(s2.total,s.total);assert.deepEqual(Array.from(s2.v),Array.from(s.v));
+assert(Array.from(s.v).every(x=>Number.isFinite(x)&&x<1&&x>=-1));
+const raw={schema:'turna-connectome/v1',kind:'structural-subgraph',nodes:[{id:'720575940000000001'},{id:'2'}],edges:[{source:'720575940000000001',target:'2',weight:5,sign:-1}]};
+const g=validateGraph(raw);assert.equal(g.nodes[0].id,'720575940000000001');assert.equal(g.edges[0].sign,1);
+for(const invalid of [{...raw,nodes:[{id:2}]},{...raw,edges:[...raw.edges,...raw.edges]},{...raw,edges:[{...raw.edges[0],weight:0}]},{...raw,edges:[{...raw.edges[0],target:'unknown'}]}]) assert.throws(()=>validateGraph(invalid));
+for(const m of html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g))new vm.Script(m[1]);
+console.log('NeuroLab: validated graph, silent input, spreading activity, determinism, exact string IDs, rejected bad input, scripts parse');
+console.log(JSON.stringify({nodes:demo.nodes.length,edges:demo.edges.length,spikes:s.total,uniqueSpikingNodes:seen.size,steps:s.step}));
+if(process.argv[2])fs.writeFileSync(process.argv[2],JSON.stringify({kind:'synthetic',nodes:demo.nodes,edges:demo.edges.map(e=>({a:e.a,b:e.b,weight:e.weight,sign:e.sign})),samples,summary:{nodes:demo.nodes.length,edges:demo.edges.length,spikes:s.total,uniqueSpikingNodes:seen.size,steps:s.step}},null,2));

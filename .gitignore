@@ -7,3 +7,7 @@ experiments/dyno/*_preview*.csv
 experiments/dyno/*_preview.json
 experiments/dyno/result-new.json
 experiments/dyno/matched-new.json
+lab/synthetic_trace.json
+local-graph.json
+experiments/dyno/replay-result.json
+experiments/dyno/replay-result.png

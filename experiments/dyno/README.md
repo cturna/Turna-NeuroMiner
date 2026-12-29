@@ -46,3 +46,32 @@ The initial matched test retained about 20.5% of samples with LIF and
 on all 18 synthetic windows. The real Motor Dyno hardware has not been tested.
 
 See the [mission plan](../../docs/ROADMAP.md) for a safe next bench task.
+
+## v0.2: annotated replay with a capture plot
+
+Use `replay_capture.py` for a capture from the future pulse-only RC540 test
+or a CSV replay. It uses 4 Hz periodic, adjustable delta and LIF-inspired
+preview modes and can produce a PNG showing the raw signal, retained
+samples, missing-input flags and sample-retention bars.
+
+Optional event labels are a separate JSON array (example only):
+
+```json
+[
+  {"name":"scope-confirmed frequency ramp","start_s":2.1,"end_s":3.4},
+  {"name":"scope-confirmed disconnect","start_s":9.2,"end_s":9.7}
+]
+```
+
+```bash
+python3 replay_capture.py --csv my_run.csv --annotations labels.json \
+  --out replay-result.json --plot replay-result.png
+```
+
+Omit `--annotations` when you have no independent event labels. No event
+coverage metric is then produced. Plotting needs optional matplotlib.
+The default 125 RPM delta threshold came from the earlier **synthetic**
+calibration trial and is not a calibrated physical limit. Use
+`--delta-threshold` after separate calibration and compare both methods
+at comparable budgets. None of these selectors operates safety controls
+or alters the measurement stream.

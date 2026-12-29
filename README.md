@@ -8,7 +8,7 @@
 <em>Curiosity is the protocol. Science is the adventure.</em></p>
 
 <p align="center">
-  <img alt="Version 0.1.0" src="https://img.shields.io/badge/version-v0.1.0-8d70e8?style=flat-square">
+  <img alt="Version 0.2.0" src="https://img.shields.io/badge/version-v0.2.0-8d70e8?style=flat-square">
   <img alt="Experiment offline" src="https://img.shields.io/badge/experiment-offline-a3e635?style=flat-square">
   <img alt="41 checks passed in local smoke test" src="https://img.shields.io/badge/local%20checks-41%20passed-2ea44f?style=flat-square">
   <img alt="Bitcoin mined 0" src="https://img.shields.io/badge/BTC%20mined-0-f7931a?style=flat-square">
@@ -37,7 +37,7 @@ Our inspiration is the open fruit-fly connectome research. Our first experiment 
 | Live metrics and JSON export | ✅ Implemented |
 | Bitcoin genesis hash validation | ✅ Verified |
 | RC540 event-preview experiment | ✅ Software test, synthetic input |
-| Actual fruit-fly connectome import | 🧪 Planned |
+| Connectome import + live neural visualization | ✅ Fixture-tested; actual dataset pending |
 | CUDA and instrumented energy measurement | 🧪 Planned |
 | Real BTC mining / earnings | 🚫 Not implemented |
 
@@ -47,6 +47,38 @@ Our inspiration is the open fruit-fly connectome research. Our first experiment 
 - Our fly does not HODL; it spikes.
 - The only thing we are mining today is knowledge.
 - To the moon? First, let's get the test bench working. 🌕
+
+## 🧠 v0.2 — interactive NeuroLab
+
+[**Open NeuroLab**](lab/neuro-lab.html) locally after downloading this repository.
+The original [SHA-256d experiment](index.html) remains available separately.
+
+![Actual deterministic neural simulation output — schematic topology, spike raster, membrane state, population activity](assets/neural-dynamics.png)
+
+| Synthetic experiment | Measured software output |
+|---|---:|
+| Nodes | 96 |
+| Directed connections | 480 |
+| Simulated steps | 1,000 |
+| Total spikes | 12,129 |
+| Unique spiking nodes | 96 / 96 |
+
+Click a neuron on the graph to choose the stimulus target. Run, pause, step,
+reset, change the input strength/speed, or import a local JSON graph.
+The four live plots make it possible to see the propagation and compare
+activity, rather than staring at hash numbers. The layout and membrane state
+are illustrative, not anatomical or physiologically calibrated.
+
+The new [connectome importer](connectome/README.md) reads local CSV, gzip CSV
+and Feather data, selects a bounded directed subgraph and records original
+IDs, source, checksum and selection bounds. It passed nine synthetic
+fixture tests, including PyArrow Feather. Real MaleCNS data has **not** been
+downloaded or validated yet. The [official weighted graph](https://male-cns.janelia.org/download/)
+is about 1.1 GB; it is available under CC BY. Imported structural counts do
+not determine excitatory/inhibitory physiology.
+
+[NeuroLab user guide and reproduction](lab/README.md) ·
+[Synthetic run summary](lab/synthetic_summary.json)
 
 ## 🧬 Science behind the experiment
 
@@ -81,7 +113,9 @@ intact, and neither the motor nor any safety system is controlled.
 **Actual software results, synthetic RPM input.** Three runs of 2,400
 samples, same event pattern, different noise seeds, separate threshold
 calibration seed. Both event methods performed well; we cannot claim
-general superiority for the neural approach. Nine Python unit tests passed.
+general superiority for the neural approach. Thirteen Python unit tests now pass, including the new annotated CSV replay tool.
+
+The v0.2 replay accepts independent annotation windows and exports a capture plot; raw records are unchanged.
 
 [Run the pilot yourself](experiments/dyno/README.md) ·
 [Benchmark JSON](experiments/dyno/budget_matched_results.json) ·
@@ -158,7 +192,7 @@ benchmarks.
 
 | Release | Mission |
 |---|---|
-| v0.2 | Real, attributed connectome subset loader and visualization |
+| v0.2 | Loader and viewer implemented; official data acquisition/validation pending |
 | v0.3 | Reproduce an existing published LIF experiment against reference data |
 | v0.4 | CPU/GPU comparison using Brian2CUDA or GeNN; independent dual-GPU jobs |
 | v0.5 | Proper matched controls, repeated benchmarks and actual power measurements |
@@ -175,7 +209,9 @@ Bu ilk sürüm 64 yapay nöronun SHA-256d hesaplamasını ne zaman başlatacağ�
 belirlediği basit bir deneydir. Hesaplamayı nöronlar değil CPU gerçekleştirir.
 Gerçek Bitcoin madenciliği, cüzdan, havuz veya CUDA yoktur. İki modu aynı süre ve
 zorlukta çalıştırarak hızlarını karşılaştırabilirsin. Enerji verimliliği bu
-sürümde ölçülmez.
+sürümde ölçülmez. v0.2 ile nöron ağı, spike raster, membran durumu ve
+popülasyon aktivitesi canlı grafiklerde görülebilir. Gerçek bağlantı verisi
+için yerel CSV/Feather yükleyici hazır; biyolojik veri ile doğrulama henüz yok.
 
 Motor Dyno için 20 Hz RPM olay-seçici prototipinde üç sentetik gürültü
 koşulunda %79,47 önizleme örneği azaltımı ve 18/18 olay penceresi korunumu

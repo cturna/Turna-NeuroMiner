@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Turna NeuroLab v0.2</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0e13;--panel:#131922;--line:#263340;--fg:#eaf1f8;--muted:#a0b0c1;--lime:#b6ee58;--violet:#a88ef7}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 30% 0%,#202638 0,transparent 58%),var(--bg);color:var(--fg);font:14px/1.5 system-ui,sans-serif}main{max-width:1320px;margin:auto;padding:24px 20px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}h1{font-size:25px;margin:0;line-height:1.15}h1 span{color:var(--lime)}.eyebrow{font:700 10px/1.5 system-ui;letter-spacing:.18em;color:var(--muted)}a{color:var(--lime)}.nav{font-size:12px}h2{font-size:14px;margin:0 0 10px;color:var(--fg)}.notice{padding:10px 14px;border:1px solid #554b73;border-left:3px solid var(--violet);border-radius:8px;background:#1a2030;line-height:1.5;margin:0 0 14px;color:#c5cfdb;font-size:12px}.row{display:grid;grid-template-columns: minmax(0,1.8fr) minmax(270px,.9fr);gap:14px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:14px;min-width:0}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.label{font-size:11px;color:var(--muted)}.chip{font-size:11px;padding:4px 8px;border:1px solid #415264;border-radius:20px;color:var(--lime)}canvas{display:block;width:100%;border:1px solid #293744;border-radius:9px;background:#0d131b}.network canvas{height:390px;cursor:crosshair}.legend{display:flex;gap:16px;flex-wrap:wrap;padding-top:9px;font-size:11px;color:var(--muted)}.dot{width:7px;height:7px;display:inline-block;border-radius:50%;margin-right:5px}.controls{display:grid;gap:12px}.buttons{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}button,select,input[type=file]{font:inherit;border:1px solid #344556;border-radius:7px;background:#182330;color:var(--fg);padding:8px 10px;min-width:0}button{cursor:pointer;font-weight:650}button.primary{color:#15210c;background:var(--lime);border-color:transparent}button:disabled,select:disabled,input:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--violet);outline-offset:2px}label{display:grid;gap:5px;color:#b9c9d6;font-size:12px}input[type=range]{width:100%;accent-color:var(--lime)}select{width:100%}input[type=file]{width:100%;font-size:11px}output{color:var(--lime);font:700 12px monospace}small{color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}.stat{padding:11px 14px;min-width:0;border:1px solid var(--line);border-radius:9px;background:var(--panel)}.stat strong{font:700 clamp(18px,2.4vw,25px)/1.4 ui-monospace,monospace;display:block;color:var(--lime);overflow-wrap:anywhere}.stat span{font-size:11px;color:var(--muted)}.graphs{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:14px}.graphs canvas{height:190px}.meta{font-size:11px;color:var(--muted);overflow-wrap:anywhere;max-height:85px;overflow:auto;line-height:1.5}.footer{margin-top:16px;color:var(--muted);font-size:11px}.error{color:#ffb5ad;min-height:1.2em;line-height:1.4;font-size:12px}.caption{font-size:11px;color:var(--muted);margin:7px 0 0}hr{border:0;border-top:1px solid var(--line);margin:2px 0}@media(max-width:850px){.row,.graphs{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.network canvas{height:320px}}@media(max-width:480px){main{padding:16px 10px}header{align-items:flex-start;flex-direction:column}h1{font-size:22px}}
+</style>
+</head>
+<body><main>
+<header><div><div class="eyebrow">CT ENGINEERING / EXPERIMENTAL RESEARCH</div><h1>Turna <span>NeuroLab</span> v0.2</h1></div><div class="nav"><a href="../index.html">← NeuroMiner SHA-256 lab</a></div></header>
+<div id="notice" class="notice">Synthetic neural network. The visual layout is not anatomy; simulated voltages and time are illustrative. No biological, mining, or hardware-control claim.</div>
+<div class="row">
+<section class="panel network"><div class="toolbar"><h2>Interactive neural topology</h2><span class="chip" id="status" role="status">Ready</span></div><canvas id="network" aria-label="Interactive diagram of neural nodes and directed connections"></canvas><div class="legend"><span><span class="dot" style="background:#b6ee58"></span>Spiking / excitatory</span><span><span class="dot" style="background:#a88ef7"></span>Selected / injected</span><span><span class="dot" style="background:#ee8994"></span>Synthetic inhibitory link</span><span><span class="dot" style="background:#556e87"></span>Resting</span></div><div class="caption" id="visibleInfo"></div></section>
+<section class="panel controls"><h2>Experiment controls</h2><div class="buttons"><button id="start" class="primary">Run</button><button id="step">Step</button><button id="reset">Reset</button></div>
+<label>Stimulus target<select id="target"></select></label>
+<label>Stimulus mode<select id="stimMode"><option value="group">First 8 nodes + selected</option><option value="single">Selected node only</option><option value="off">No stimulus</option></select></label>
+<label><span>Input amplitude · normalized <output id="driveValue">0.35</output></span><input id="drive" type="range" min="0" max="1.5" step=".05" value=".35"></label>
+<label><span>Simulation speed <output id="speedValue">4 steps/frame</output></span><input id="speed" type="range" min="1" max="16" step="1" value="4"></label>
+<hr><label>Import bounded JSON graph<input id="file" type="file" accept=".json,application/json"></label><button id="demo">Restore synthetic network</button><div class="error" role="alert" id="error"></div><div class="meta" id="provenance"></div>
+<button id="export" disabled>Export simulation summary JSON</button>
+</section>
+</div>
+<div class="stats"><div class="stat"><strong id="nodeCount">—</strong><span>Graph nodes</span></div><div class="stat"><strong id="edgeCount">—</strong><span>Directed edges</span></div><div class="stat"><strong id="spikeCount">0</strong><span>Cumulative spikes</span></div><div class="stat"><strong id="simTime">0 ms</strong><span>Simulated time</span></div></div>
+<div class="graphs"><section class="panel"><h2>Spike raster</h2><canvas id="raster" aria-label="Spike raster over simulated time"></canvas><p class="caption">One green point per spike. First 96 nodes; last 200 steps.</p></section><section class="panel"><h2>Selected neuron membrane state</h2><canvas id="voltage" aria-label="Normalized state of selected neuron over time"></canvas><p class="caption">Dimensionless state; threshold = 1.0; post-spike reset.</p></section><section class="panel"><h2>Population activity</h2><canvas id="activity" aria-label="Population activity over time"></canvas><p class="caption">Percentage of nodes spiking per step; not a measured biological firing rate.</p></section></div>
+<p class="footer">Deterministic teaching model · local-only · stops when hidden. Real structural weights are not biological synaptic strengths. Imported unsigned edges use positive illustrative propagation only. No SHA-256 hashing on this page.</p>
+</main>
+<script id="graphcore">
+const MAX_NODES=2000, MAX_EDGES=50000;
+function validateGraph(raw){
+ if(!raw||raw.schema!=='turna-connectome/v1'||!['synthetic','structural-subgraph'].includes(raw.kind)||!Array.isArray(raw.nodes)||!Array.isArray(raw.edges))throw Error('Unsupported graph schema');
+ if(raw.nodes.length<1||raw.nodes.length>MAX_NODES||raw.edges.length>MAX_EDGES)throw Error('Graph limit: 1–2,000 nodes, at most 50,000 edges');
+ const ids=new Map(),nodes=raw.nodes.map((n,i)=>{
+  if(!n||typeof n.id!=='string'||!n.id||n.id.length>128||/\s/.test(n.id)||ids.has(n.id))throw Error('Node IDs must be unique nonempty strings');
+  ids.set(n.id,i);return {id:n.id,label:typeof n.label==='string'?n.label.slice(0,100):n.id,seed:n.seed===true};
+ });
+ const pairs=new Set();
+ const edges=raw.edges.map(e=>{
+  if(!e||!ids.has(e.source)||!ids.has(e.target)||!Number.isSafeInteger(e.weight)||e.weight<1||e.weight>1000000000)throw Error('Invalid edge');
+  const a=ids.get(e.source),b=ids.get(e.target),key=a+':'+b;
+  if(pairs.has(key))throw Error('Duplicate edge pair; aggregate before import');
+  pairs.add(key);
+  return {a,b,weight:e.weight,sign:raw.kind==='synthetic'&&e.sign===-1?-1:1};
+ });
+ const max=edges.reduce((m,e)=>Math.max(m,e.weight),1),out=nodes.map(()=>[]);
+ edges.forEach(e=>{e.gain=e.sign*.55*Math.log1p(e.weight)/Math.log1p(max);out[e.a].push(e)});
+ const p=raw.provenance&&typeof raw.provenance==='object'?raw.provenance:{};
+ const provenance={dataset:String(p.dataset||'Unspecified').slice(0,300),source_url:String(p.source_url||'').slice(0,500),
+  license:String(p.license||'Unspecified').slice(0,100),sha256:String(p.sha256||'').slice(0,128),
+  input_file:String(p.input_file||'').slice(0,200),dropped_edges:Number.isSafeInteger(p.dropped_edges)?p.dropped_edges:0};
+ return {kind:raw.kind,nodes,edges,out,provenance};
+}
+function demoGraph(){
+ const n=96,nodes=Array.from({length:n},(_,i)=>({id:'S'+String(i).padStart(3,'0'),label:'Synthetic '+i,seed:i<8})),edges=[];
+ for(let i=0;i<n;i++)for(const [k,d] of [1,5,16,19,32].entries()){
+  const j=(i+d)%n;edges.push({source:nodes[i].id,target:nodes[j].id,weight:1+((i*7+k*3)%5),sign:(i%11===10)?-1:1});
+ }
+ return {schema:'turna-connectome/v1',kind:'synthetic',nodes,edges,provenance:{dataset:'Original 96-node illustrative topology',license:'Original synthetic demo'}};
+}
+function initState(graph){const n=graph.nodes.length;return {v:new Float64Array(n),spikes:new Uint8Array(n),ref:new Uint8Array(n),step:0,total:0,last:0}}
+function advance(graph,state,{target=0,mode='group',drive=.35}={}){
+ const n=graph.nodes.length,inputs=new Float64Array(n),newSpikes=new Uint8Array(n),leak=Math.exp(-1/20);
+ for(let i=0;i<n;i++)if(state.spikes[i])for(const e of graph.out[i])inputs[e.b]+=e.gain;
+ let count=0;
+ for(let i=0;i<n;i++){
+  if(mode==='group'&&(i<8||i===target)||mode==='single'&&i===target)inputs[i]+=drive;
+  if(state.ref[i]>0){state.ref[i]--;state.v[i]=0;continue}
+  const v=Math.max(-1,state.v[i]*leak+inputs[i]);
+  if(v>=1){newSpikes[i]=1;state.v[i]=0;state.ref[i]=2;count++}
+  else state.v[i]=v;
+ }
+ state.spikes=newSpikes;state.step++;state.total+=count;state.last=count;return state;
+}
+function sample(state,target){
+ const active=[];for(let i=0;i<Math.min(96,state.spikes.length);i++)if(state.spikes[i])active.push(i);
+ return {step:state.step,active,voltage:state.v[target]||0,spike:!!state.spikes[target],count:state.last};
+}
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let graph,state,history=[],target=0,running=false,raf=0,positions=[],lastPaint=0;
+function canvas(id,fn){const c=$(id),r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2),w=Math.max(1,r.width),h=Math.max(1,r.height);c.width=Math.round(w*d);c.height=Math.round(h*d);const x=c.getContext('2d');x.scale(d,d);fn(x,w,h)}
+function stop(){running=false;if(raf)cancelAnimationFrame(raf);raf=0;$('start').textContent='Run';$('status').textContent='Paused';$('step').disabled=false;$('file').disabled=false;$('demo').disabled=false}
+function reset(){stop();state=initState(graph);history=[];$('status').textContent='Ready';$('export').disabled=true;paint()}
+function load(raw){
+ const candidate=validateGraph(raw);stop();graph=candidate;target=0;
+ $('target').replaceChildren();graph.nodes.forEach((n,i)=>{const o=document.createElement('option');o.value=i;o.textContent=n.label+' · '+n.id;$('target').append(o)});
+ $('notice').textContent=graph.kind==='synthetic'?'Synthetic neural network. Visual layout is not anatomy; modeled voltages and time are illustrative.':'Imported structural graph (provenance supplied by user). All edges propagate positively in a simplified teaching model. No validated biological dynamics or anatomical positions.';
+ const p=graph.provenance;$('provenance').textContent=[p.dataset,p.input_file,p.license,p.sha256?'SHA-256: '+p.sha256:'',p.dropped_edges?'Edges truncated: '+p.dropped_edges:''].filter(Boolean).join(' · ');
+ $('error').textContent='';reset();
+}
+function visible(){const n=graph.nodes.length;if(n<=180)return Array.from({length:n},(_,i)=>i);
+ const ids=new Set([target]);for(const e of graph.out[target]){if(ids.size===180)break;ids.add(e.b)}
+ for(const e of graph.edges){if(ids.size===180)break;if(e.b===target)ids.add(e.a)}
+ for(let i=0;i<n&&ids.size<180;i++)ids.add(i);
+ return Array.from(ids).sort((a,b)=>a-b)}
+function drawNetwork(){canvas('network',(c,w,h)=>{
+ const shown=visible(),map=new Map(),span=Math.min(w*.43,280),height=h*.43;
+ positions=shown.map((i,k)=>{const a=k*2.39996323,r=Math.sqrt((k+.5)/shown.length),x=w/2+Math.cos(a)*r*span,y=h/2+Math.sin(a)*r*height;const point={i,x,y};map.set(i,point);return point});
+ let drawn=0,edgeCount=0;for(const e of graph.edges)if(map.has(e.a)&&map.has(e.b))edgeCount++;
+ for(const e of graph.edges){const a=map.get(e.a),b=map.get(e.b);if(!a||!b)continue;if(drawn>=1800)break;drawn++;const active=state.spikes[e.a]||state.spikes[e.b];c.strokeStyle=active?(e.sign<0?'#ee8994aa':'#b6ee5888'):(e.sign<0?'#6a3b4e88':'#2b415888');c.lineWidth=active?1.05:.6;c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke()}
+ for(const p of positions){const i=p.i,sp=state.spikes[i],selected=i===target,r=sp?5.5:(selected?5:3.4);c.beginPath();c.arc(p.x,p.y,r,0,Math.PI*2);c.fillStyle=sp?'#b6ee58':selected?'#a88ef7':graph.nodes[i].seed?'#8a70ce':'#556e87';c.shadowColor=sp?'#b6ee58':'transparent';c.shadowBlur=sp?10:0;c.fill();c.shadowBlur=0;if(selected){c.strokeStyle='#e3d8ff';c.lineWidth=1.5;c.beginPath();c.arc(p.x,p.y,r+4,0,Math.PI*2);c.stroke()}}
+ $('visibleInfo').textContent='Viewing '+shown.length+' / '+graph.nodes.length+' nodes · '+drawn+' / '+edgeCount+' visible-subgraph edges. Click a node to select it. Layout is schematic.';
+ })}
+function drawAxes(c,w,h,top,bottom,ylabels){const left=42,right=w-12;c.font='10px monospace';c.fillStyle='#9baebe';c.lineWidth=1;for(let i=0;i<ylabels.length;i++){let y=top+(bottom-top)*i/(ylabels.length-1);c.strokeStyle='#293745';c.beginPath();c.moveTo(left,y);c.lineTo(right,y);c.stroke();c.fillText(ylabels[i],5,y+3)}c.fillText(history.length?Math.max(0,history[0].step-1)+' ms':'0 ms',left,h-7);c.fillText(state.step+' ms',Math.max(left,w-56),h-7);return [left,right]}
+function drawRaster(){canvas('raster',(c,w,h)=>{const top=11,bottom=h-21,n=Math.min(96,graph.nodes.length),[l,r]=drawAxes(c,w,h,top,bottom,['1',String(n)]);const len=Math.max(1,history.length-1);c.fillStyle='#b6ee58';history.forEach((p,k)=>{for(const i of p.active)c.fillRect(l+(r-l)*k/len,top+(bottom-top)*i/Math.max(1,n-1),2.1,2.1)})})}
+function drawLine(id,key,lo,hi,labels,color){canvas(id,(c,w,h)=>{const t=11,b=h-21,[l,r]=drawAxes(c,w,h,t,b,labels),len=Math.max(1,history.length-1);if(!history.length)return;c.strokeStyle=color;c.lineWidth=1.6;c.beginPath();for(let i=0;i<history.length;i++){const value=key==='activity'?100*history[i].count/graph.nodes.length:history[i].voltage,x=l+(r-l)*i/len,y=b-(b-t)*(Math.min(hi,Math.max(lo,value))-lo)/(hi-lo);i?c.lineTo(x,y):c.moveTo(x,y)}c.stroke();if(key==='voltage'){c.fillStyle='#b6ee58';history.forEach((p,i)=>{if(p.spike)c.fillRect(l+(r-l)*i/len,t+1,2,6)})}})}
+function paint(){drawNetwork();drawRaster();drawLine('voltage','voltage',-1,1,['1.0','0.0','-1.0'],'#a88ef7');drawLine('activity','activity',0,100,['100%','50%','0%'],'#b6ee58');$('nodeCount').textContent=graph.nodes.length.toLocaleString();$('edgeCount').textContent=graph.edges.length.toLocaleString();$('spikeCount').textContent=state.total.toLocaleString();$('simTime').textContent=state.step+' ms';$('export').disabled=!state.step}
+function tick(){advance(graph,state,{target,mode:$('stimMode').value,drive:Number($('drive').value)});history.push(sample(state,target));if(history.length>200)history.shift()}
+function frame(now){if(!running)return;for(let i=0;i<Number($('speed').value);i++)tick();if(state.step>=200000){stop();paint();return}if(now-lastPaint>33){paint();lastPaint=now}raf=requestAnimationFrame(frame)}
+$('start').onclick=()=>{if(running){stop();paint();return}if(document.hidden)return;running=true;$('start').textContent='Pause';$('status').textContent='Running';$('step').disabled=true;$('file').disabled=true;$('demo').disabled=true;raf=requestAnimationFrame(frame)};
+$('step').onclick=()=>{tick();paint()};$('reset').onclick=reset;
+$('drive').oninput=e=>$('driveValue').textContent=Number(e.target.value).toFixed(2);
+$('speed').oninput=e=>$('speedValue').textContent=e.target.value+' steps/frame';
+function selectTarget(i){target=i;$('target').value=String(i);history=[];paint()}
+$('target').onchange=e=>selectTarget(Number(e.target.value));
+$('network').onclick=e=>{const r=$('network').getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let best=null,d=19;for(const p of positions){const q=Math.hypot(p.x-x,p.y-y);if(q<d){best=p;d=q}}if(best)selectTarget(best.i)};
+$('demo').onclick=()=>{$('file').value='';load(demoGraph())};
+$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;stop();try{if(f.size>20*1024*1024)throw Error('JSON must be under 20 MB');const raw=JSON.parse(await f.text());load(raw)}catch(err){$('error').textContent=String(err.message||err);paint()}};
+$('export').onclick=()=>{const result={schema:'turna-neurolab-result/v1',kind:graph.kind,provenance:graph.provenance,nodes:graph.nodes.length,edges:graph.edges.length,simulated_ms:state.step,cumulative_spikes:state.total,selected:graph.nodes[target].id,history,current_settings:{stimulus_mode:$('stimMode').value,amplitude:Number($('drive').value),speed:Number($('speed').value)},limitations:'Illustrative dimensionless LIF model; history only last 200 steps, settings are current not full run history. No mining or physiological validation.'};const u=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='turna-neurolab-summary.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&running){stop();paint()}});window.addEventListener('resize',paint);load(demoGraph());
+</script>
+</body></html>

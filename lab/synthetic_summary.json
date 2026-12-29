@@ -1,0 +1,20 @@
+{
+  "source": "SYNTHETIC_96_NODE_GRAPH",
+  "status": "Illustrative model; no biological validation",
+  "parameters": {
+    "steps": 1000,
+    "time_step_ms": 1,
+    "tau_ms": 20,
+    "drive": 0.35,
+    "target": 0,
+    "mode": "group",
+    "refractory_steps": 2
+  },
+  "result": {
+    "nodes": 96,
+    "edges": 480,
+    "spikes": 12129,
+    "uniqueSpikingNodes": 96,
+    "steps": 1000
+  }
+}
